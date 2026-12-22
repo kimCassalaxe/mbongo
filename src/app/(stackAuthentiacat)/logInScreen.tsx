@@ -14,18 +14,17 @@ import { useState } from 'react';
 export default function logInScreen() {
   const [telefone,setTelefone] = useState('');
   const [nif,setNif] = useState('');
+  //keyboardVerticalOffset={Platform.OS ==="ios"?64:0}
+  //behavior={Platform.OS==="ios"?"padding":"height"}
 
   return (
     <KeyboardAvoidingView
-      style={{flex:1}}
-      behavior={Platform.OS==="ios"?"padding":"height"}
-      keyboardVerticalOffset={Platform.OS ==="ios"?64:0}
+      contentContainerStyle={styles.container}
+      behavior={'position '}
+      keyboardVerticalOffset={Platform.OS === "ios" ? 64: 0}
+      enabled
     >
 
-    <ScrollView 
-      contentContainerStyle={[styles.container,]}
-      keyboardShouldPersistTaps='handled'
-    >
       <View style={[styles.imgContainer  ]}>
         <Ionicons style={styles.icon} name="bookmark-outline" />
       </View>
@@ -40,7 +39,7 @@ export default function logInScreen() {
       </View>
       <Btn style={styles.btn} title="Receber codigo" onPress={() => {}} />
       <Text style={styles.labelPrivat}>Ao continuar aceitas os Termos e a Politica de privacidade.</Text>
-    </ScrollView>
+
   </KeyboardAvoidingView>
   );
 }
@@ -51,7 +50,7 @@ const styles = StyleSheet.create({
     maxWidth: MaxContentWidth,
     paddingTop: Spacing.six*2,
     paddingHorizontal: Spacing.four,
-    backgroundColor:Colors.light.line,
+    backgroundColor:Colors.light.tint,
   },imgContainer:{
     
     width: '100%',

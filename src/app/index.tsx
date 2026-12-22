@@ -11,7 +11,7 @@ const router = useRouter();
 
 setTimeout(() => {
   // router.replace('/(stackInstructions)/oneScreen');
-  router.replace('/(tabs)/home');
+  router.replace('/(stackAuthentiacat)/logInScreen');
 }, 5000);
 
  
